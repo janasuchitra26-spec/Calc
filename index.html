@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sparkle Calculator ✨</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, #ffd6ec, #fad0c4, #ffe0f0, #ffb8d1);
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
+      overflow: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      box-shadow: 0 0 8px white;
+      animation: sparkleMove 2s linear infinite;
+    }
+
+    @keyframes sparkleMove {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      100% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    }
+
+    .calculator {
+      background: #fff0f8;
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+      padding: 25px;
+      width: 330px;
+      margin: 80px auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .display {
+      height: 60px;
+      background: #ffe6f2;
+      border-radius: 15px;
+      font-size: 26px;
+      text-align: right;
+      padding: 10px 15px;
+      color: #b03060;
+      overflow-x: auto;
+      box-shadow: inset 0 0 5px #ffb6c1;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      height: 60px;
+      font-size: 20px;
+      border: none;
+      border-radius: 15px;
+      background-color: #ffcee0;
+      color: #7d1143;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 182, 193, 0.6), 0 0 8px #ffd6ec;
+      transition: all 0.2s ease-in-out;
+    }
+
+    button:hover {
+      background-color: #ffb6d1;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ff99c8;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .equal {
+      background-color: #ff85a2;
+      color: white;
+      box-shadow: 0 0 10px #ff4d88;
+    }
+
+    @media screen and (max-width: 400px) {
+      .calculator {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sparkles -->
+<script>
+  for (let i = 0; i < 30; i++) {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.animationDuration = 1 + Math.random() * 2 + "s";
+    sparkle.style.animationDelay = Math.random() * 3 + "s";
+    document.body.appendChild(sparkle);
+  }
+</script>
+
+<div class="calculator">
+  <div class="display" id="display">0</div>
+  <div class="buttons">
+    <button onclick="clickSound(); clearDisplay()">C</button>
+     <button onclick="clickSound(); deleteLast()">⌫</button>
+    <button onclick="clickSound(); append('%')">%</button>
+    <button onclick="clickSound(); append('/')">÷</button>
+   
+
+    <button onclick="clickSound(); append('7')">7</button>
+    <button onclick="clickSound(); append('8')">8</button>
+    <button onclick="clickSound(); append('9')">9</button>
+    <button onclick="clickSound(); append('*')">×</button>
+
+    <button onclick="clickSound(); append('4')">4</button>
+    <button onclick="clickSound(); append('5')">5</button>
+    <button onclick="clickSound(); append('6')">6</button>
+    <button onclick="clickSound(); append('-')">−</button>
+
+    <button onclick="clickSound(); append('1')">1</button>
+    <button onclick="clickSound(); append('2')">2</button>
+    <button onclick="clickSound(); append('3')">3</button>
+    <button onclick="clickSound(); append('+')">+</button>
+
+    <button onclick="clickSound(); append('0')">0</button>
+    <button onclick="clickSound(); append('.')">.</button>
+    <button class="equal" onclick="clickSound(); calculate()">=</button>
+  </div>
+</div>
+
+<!-- Sound -->
+<audio id="click" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_f4f9d596f8.mp3" preload="auto"></audio>
+
+<script>
+  const display = document.getElementById('display');
+  const clickAudio = document.getElementById('click');
+
+  function clickSound() {
+    clickAudio.currentTime = 0;
+    clickAudio.play();
+  }
+
+  function append(char) {
+    if (display.innerText === '0') display.innerText = '';
+    display.innerText += char;
+  }
+
+  function clearDisplay() {
+    display.innerText = '0';
+  }
+
+  function deleteLast() {
+    if (display.innerText.length <= 1) {
+      display.innerText = '0';
+    } else {
+      display.innerText = display.innerText.slice(0, -1);
+    }
+  }
+
+  function calculate() {
+    try {
+      display.innerText = eval(display.innerText.replace(/÷/g, '/').replace(/×/g, '*'));
+    } catch {
+      display.innerText = 'Error';
+    }
+  }
+</script>
+
+</body>
+</html>
